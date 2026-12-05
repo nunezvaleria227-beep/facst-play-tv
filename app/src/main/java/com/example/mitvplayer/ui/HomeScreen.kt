@@ -150,6 +150,12 @@ fun HomeScreen(vm: AppViewModel) {
                     val error = vm.movies.error ?: vm.live.error
                     if (error != null && vm.movies.catalog == null && vm.live.catalog == null) {
                         ErrorWithRetry(message = error, onRetry = { vm.refreshAll() })
+                    } else if (vm.noContent) {
+                        ErrorWithRetry(
+                            message = "El servidor no mandó canales, películas ni series para tu cuenta.\n" +
+                                "Pulsa Reintentar: la app lo vuelve a pedir y prueba otras formas de conectarse.",
+                            onRetry = { vm.retryContent() }
+                        )
                     } else {
                         CenterLoading(text = vm.movies.progress ?: "Cargando…")
                     }

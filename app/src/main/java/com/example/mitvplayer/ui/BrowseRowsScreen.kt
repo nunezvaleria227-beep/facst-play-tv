@@ -178,6 +178,7 @@ private fun <T : Item> BrowseRows(
                     catalog == null -> CenterLoading(
                         text = state.progress ?: "Cargando la lista completa…\nLa primera vez puede tardar un poco."
                     )
+                    state.arrivedEmpty -> ErrorWithRetry(message = NO_CONTENT_MESSAGE, onRetry = { state.retry() })
                     rows.isEmpty() -> CenterMessage("No hay $noun por ahora.")
                     else -> MediaRows(
                         rows = rows,

@@ -22,6 +22,12 @@ object Config {
     const val DEFAULT_USER_AGENT: String = "FacstPlayTV/1.0 (Linux; Android)"
 
     /**
+     * Identificación con la que este servidor manda canales, películas y series (la propia de Facst Play TV). Si la
+     * app entra pero no llega contenido con la que está usando, es la primera que se prueba.
+     */
+    const val CONTENT_USER_AGENT: String = DEFAULT_USER_AGENT
+
+    /**
      * User-Agent que usan las peticiones a la API y el reproductor.
      *
      * Algunos servidores solo dejan pasar a ciertos reproductores y rechazan al resto con
