@@ -1,5 +1,11 @@
 package com.example.mitvplayer.ui
 
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.collectLatest
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.PaddingValues
@@ -217,7 +223,9 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
     val channelRequester = remember { FocusRequester() }
     val chipRequester = remember { FocusRequester() }
     val panelRequester = remember { FocusRequester() }
-    var focusedId by remember { mutableStateOf(vm.liveFocusId) }
+    // El canal enfocado se guarda aquí, pero esta pantalla no lo lee: solo lo leen la vista previa, el panel de
+    // información y las dos filas que cambian. Así cada paso por la lista no vuelve a armar toda la pantalla.
+    val focusedIdState = remember { mutableStateOf(vm.liveFocusId) }
     var resumeTick by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(Unit) { state.ensureLoaded() }
@@ -242,21 +250,26 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
 
     val channels = state.items
     val catalog = state.catalog
-    val focused: LiveChannel? = remember(focusedId, catalog) { focusedId?.let { catalog?.byId?.get(it) } }
+    val focusedState = remember(catalog) { derivedStateOf { focusedIdState.value?.let { catalog?.byId?.get(it) } } }
     // El canal que recibe el foco al entrar o al volver del menú: el último enfocado si está en la lista.
-    val targetId = focusedId?.takeIf { id -> channels.any { it.id == id } } ?: channels.firstOrNull()?.id
+    val targetIdState = remember(channels) {
+        derivedStateOf { focusedIdState.value?.takeIf { id -> channels.any { it.id == id } } ?: channels.firstOrNull()?.id }
+    }
 
-    LaunchedEffect(focusedId, resumeTick) {
-        val channel = focused ?: return@LaunchedEffect
-        if (preview.channel?.id == channel.id && preview.player != null) return@LaunchedEffect
-        delay(PREVIEW_DELAY_MS)
-        if (RecordingManager.current == null) preview.play(channel, vm.liveUrl(channel))
+    LaunchedEffect(resumeTick, focusedState) {
+        snapshotFlow { focusedState.value }.collectLatest { channel ->
+            if (channel == null) return@collectLatest
+            if (preview.channel?.id == channel.id && preview.player != null) return@collectLatest
+            delay(PREVIEW_DELAY_MS)
+            if (RecordingManager.current == null) preview.play(channel, vm.liveUrl(channel))
+        }
     }
 
     LaunchedEffect(catalog != null) {
         if (catalog == null) return@LaunchedEffect
         withFrameNanos { }
         com.example.mitvplayer.QaProbe.ready(title, "${channels.size} canales, ${state.rows.size} filas")
+        val targetId = targetIdState.value
         val index = channels.indexOfFirst { it.id == targetId }
         if (index > 2) state.itemsListState.scrollToItem(index - 2)
         withFrameNanos { }
@@ -285,7 +298,7 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
             return
         }
         val channel = list[index]
-        focusedId = channel.id
+        focusedIdState.value = channel.id
         vm.liveFocusId = channel.id
         state.itemsListState.scrollToItem((index - 2).coerceAtLeast(0))
         withFrameNanos { }
@@ -314,17 +327,24 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
         current = if (radio) NavSection.MORE else NavSection.LIVE,
         onBackToContent = { channelRequester.tryFocus() || chipRequester.tryFocus() }
     ) {
-        Image(
-            bitmap = rememberArt(R.drawable.art_live),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        // El fondo se pinta una vez en su propia capa: al bajar por los canales solo se copia.
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(Color(0xE607060F), Color(0xF707060F))))
-        )
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        ) {
+            Image(
+                bitmap = rememberArt(R.drawable.art_live),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Brush.verticalGradient(listOf(Color(0xE607060F), Color(0xF707060F))))
+            )
+        }
         Column(
             Modifier
                 .fillMaxSize()
@@ -348,9 +368,9 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
                         .fillMaxHeight()
                         .aspectRatio(16f / 9f)
                 ) {
-                    LivePreviewBox(
+                    FocusedPreviewBox(
                         preview = preview,
-                        channel = focused,
+                        focused = focusedState,
                         modifier = Modifier.fillMaxSize()
                     )
                     val note = if (typed.isNotEmpty()) typed else jumpNote
@@ -369,11 +389,11 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
                     }
                 }
                 Spacer(Modifier.width(20.dp))
-                LiveInfoPanel(
+                FocusedInfoPanel(
                     vm = vm,
-                    channel = focused,
+                    focused = focusedState,
                     title = title,
-                    onFullscreen = { focused?.let { openFull(it) } },
+                    onFullscreen = { openFull(it) },
                     onGuide = { vm.open(Screen.EpgGrid(state.selectedId, state.selectedName)) },
                     firstButton = panelRequester,
                     modifier = Modifier
@@ -402,16 +422,19 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
                         contentPadding = PaddingValues(top = 4.dp, bottom = 24.dp, end = 8.dp)
                     ) {
                         itemsIndexed(channels, key = { _, c -> c.id }) { _, channel ->
+                            // Cada fila solo se vuelve a armar si cambia lo suyo (recibe el foco o pasa a la vista previa).
+                            val isTarget by remember(channel.id, targetIdState) { derivedStateOf { targetIdState.value == channel.id } }
+                            val playing by remember(channel.id) { derivedStateOf { preview.channel?.id == channel.id } }
                             GuideRow(
                                 vm = vm,
                                 channel = channel,
-                                playing = preview.channel?.id == channel.id,
+                                playing = playing,
                                 favorite = vm.isFavorite(Kind.LIVE, channel.id),
                                 modifier = Modifier
-                                    .then(if (channel.id == targetId) Modifier.focusRequester(channelRequester) else Modifier)
+                                    .then(if (isTarget) Modifier.focusRequester(channelRequester) else Modifier)
                                     .onFocusChanged {
                                         if (it.isFocused) {
-                                            focusedId = channel.id
+                                            focusedIdState.value = channel.id
                                             vm.liveFocusId = channel.id
                                         }
                                     },
@@ -424,6 +447,34 @@ fun LiveScreen(vm: AppViewModel, state: BrowseState<LiveChannel>, title: String,
             }
         }
     }
+}
+
+/** La vista previa lee aquí el canal enfocado: moverse por la lista solo vuelve a armar esta parte. */
+@Composable
+private fun FocusedPreviewBox(preview: LivePreview, focused: State<LiveChannel?>, modifier: Modifier) {
+    LivePreviewBox(preview = preview, channel = focused.value, modifier = modifier)
+}
+
+/** El panel de información lee aquí el canal enfocado (igual que la vista previa). */
+@Composable
+private fun FocusedInfoPanel(
+    vm: AppViewModel,
+    focused: State<LiveChannel?>,
+    title: String,
+    onFullscreen: (LiveChannel) -> Unit,
+    onGuide: () -> Unit,
+    firstButton: FocusRequester,
+    modifier: Modifier
+) {
+    LiveInfoPanel(
+        vm = vm,
+        channel = focused.value,
+        title = title,
+        onFullscreen = { focused.value?.let(onFullscreen) },
+        onGuide = onGuide,
+        firstButton = firstButton,
+        modifier = modifier
+    )
 }
 
 /** Vista previa grande: el video del canal (sin controles) o su logo mientras carga. */
@@ -483,7 +534,8 @@ private fun LivePreviewBox(preview: LivePreview, channel: LiveChannel?, modifier
                 fontSize = 12.sp,
                 textAlign = TextAlign.Center
             )
-            !showing || preview.buffering -> CircularProgressIndicator(
+            // Solo mientras de verdad carga: al recorrer la lista no hay animación dando vueltas todo el tiempo.
+            showing && preview.buffering -> CircularProgressIndicator(
                 color = LiveColor,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
