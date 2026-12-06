@@ -139,6 +139,7 @@ private fun <T : Item> BrowseRows(
     }
 
     val heroState = remember { mutableStateOf(memory.hero) }
+    val onFocusHero = rememberSettledHero(heroState)
     // Al entrar se enfoca la primera tarjeta (o la última donde se estaba).
     LaunchedEffect(rows.isNotEmpty()) {
         if (rows.isEmpty()) return@LaunchedEffect
@@ -183,7 +184,7 @@ private fun <T : Item> BrowseRows(
                     else -> MediaRows(
                         rows = rows,
                         memory = memory,
-                        onFocusEntry = { heroState.value = it.hero },
+                        onFocusEntry = onFocusHero,
                         modifier = Modifier.fillMaxSize(),
                         upFromFirstRow = playRequester
                     )

@@ -120,6 +120,7 @@ fun HomeScreen(vm: AppViewModel) {
     val featured = remember(newMovies) { newMovies.firstOrNull { it.poster != null }?.let { movieHero(vm, context, it) } }
     // Lo que muestra la portada (se lee solo dentro de la portada: mover el foco no redibuja las filas).
     val heroState = remember { mutableStateOf(memory.hero) }
+    val onFocusHero = rememberSettledHero(heroState)
 
     // Mientras se cargan las listas van apareciendo filas arriba: si todavía no se ha bajado a las filas,
     // se mantiene la vista desde la primera.
@@ -163,7 +164,7 @@ fun HomeScreen(vm: AppViewModel) {
                     MediaRows(
                         rows = rows,
                         memory = memory,
-                        onFocusEntry = { heroState.value = it.hero },
+                        onFocusEntry = onFocusHero,
                         modifier = Modifier.fillMaxSize(),
                         upFromFirstRow = playRequester
                     )

@@ -1,5 +1,8 @@
 package com.example.mitvplayer.ui
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.derivedStateOf
+import kotlinx.coroutines.Job
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
@@ -692,6 +695,27 @@ class MediaRow(
  * Dónde estaba el foco en una pantalla con filas (se guarda en el ViewModel): al volver de una ficha o del
  * reproductor, o al regresar del menú lateral, el foco vuelve a la misma tarjeta, con las filas donde estaban.
  */
+/**
+ * La portada de arriba cambia cuando el foco se queda quieto un momento en una tarjeta: al recorrer una fila rápido
+ * ya no se cargan ni se cruzan imágenes grandes a cada paso (eso trababa el movimiento).
+ */
+@Composable
+fun rememberSettledHero(heroState: MutableState<HeroItem?>): (RowEntry) -> Unit {
+    val scope = rememberCoroutineScope()
+    val pending = remember { arrayOfNulls<Job>(1) }
+    return remember(heroState, scope) {
+        { entry: RowEntry ->
+            pending[0]?.cancel()
+            pending[0] = scope.launch {
+                delay(HERO_SETTLE_MS)
+                heroState.value = entry.hero
+            }
+        }
+    }
+}
+
+private const val HERO_SETTLE_MS = 220L
+
 class RowsMemory {
     val listState = LazyListState()
     private val rowStates = HashMap<String, LazyListState>()
@@ -792,7 +816,9 @@ fun MediaRows(
                     val up = if (rowIndex == 0) upFromFirstRow else null
                     items(row.size, key = row.keyAt) { col ->
                         val entry = remember(row, col) { row.entryAt(col) }
-                        val target = memory.isTarget(row.key, col)
+                        // Solo se vuelven a armar las dos tarjetas que cambian (la que deja el foco y la que lo
+                        // recibe), no todas las de la pantalla a cada paso.
+                        val target by remember(row.key, col) { derivedStateOf { memory.isTarget(row.key, col) } }
                         val last = seeAll == null && col == row.size - 1
                         MediaTile(
                             entry = entry,
