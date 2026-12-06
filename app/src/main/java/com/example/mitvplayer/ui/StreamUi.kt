@@ -1,5 +1,7 @@
 package com.example.mitvplayer.ui
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import kotlinx.coroutines.Job
@@ -464,6 +466,9 @@ fun BoxScope.HeroBackground(hero: HeroItem?, details: HeroDetails?, height: Dp =
             .align(Alignment.TopEnd)
             .fillMaxWidth(0.74f)
             .height(height)
+            // La imagen y sus dos degradados se pintan una vez en su propia capa y después solo se copian: al bajar
+            // por las filas cada cuadro dibuja una capa en vez de tres (solo se vuelve a pintar cuando cambia).
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     ) {
         Crossfade(targetState = if (hero?.kind == HeroKind.LIVE) null else image, label = "portada") { url ->
             if (url != null) {
@@ -716,6 +721,9 @@ fun rememberSettledHero(heroState: MutableState<HeroItem?>): (RowEntry) -> Unit 
 
 private const val HERO_SETTLE_MS = 220L
 
+/** Dos cambios de fila más seguidos que esto cuentan como "bajando rápido". */
+private const val QUICK_ROW_MOVE_MS = 450L
+
 class RowsMemory {
     val listState = LazyListState()
     private val rowStates = HashMap<String, LazyListState>()
@@ -725,6 +733,9 @@ class RowsMemory {
         private set
     var hero: HeroItem? = null
     val requester = FocusRequester()
+
+    /** Cuándo se pasó a otra fila por última vez (para saber si se va bajando rápido). */
+    var lastRowMoveAt = 0L
 
     /** Última tarjeta enfocada en cada fila (para volver a ella con ▲ ▼). */
     private val columns = HashMap<String, Int>()
@@ -838,9 +849,19 @@ fun MediaRows(
                                         // cuadro: así este movimiento va después del que hace la lista para mostrar la tarjeta
                                         // (si no, ese gana y la fila se queda a medias).
                                         if (newRow) {
+                                            // Bajando rápido (otra fila en menos de medio segundo) la fila se coloca
+                                            // de una vez, sin animación: no se encadenan animaciones y el foco no se
+                                            // queda atrás. Con un toque suelto, sube con su animación de siempre.
+                                            val now = android.os.SystemClock.uptimeMillis()
+                                            val quick = now - memory.lastRowMoveAt < QUICK_ROW_MOVE_MS
+                                            memory.lastRowMoveAt = now
                                             scope.launch {
                                                 withFrameNanos { }
-                                                memory.listState.animateScrollToItem(rowIndex)
+                                                if (quick) {
+                                                    memory.listState.scrollToItem(rowIndex)
+                                                } else {
+                                                    memory.listState.animateScrollToItem(rowIndex)
+                                                }
                                             }
                                         }
                                     }
