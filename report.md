@@ -1,0 +1,151 @@
+# Prueba QA de Facst Play TV
+
+- **INFO** Pantalla de inicio de sesión dibujada a 4873 ms de abrir la app
+- **INFO** Servidor de prueba: solo manda listas a la identificación okhttp (solo_ua=okhttp)
+- **OK** Entró a la app: el inicio se dibujó a 2729 ms de pulsar Entrar
+- **TRABON** 1050 ms en entrar :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 181 ms en entrar :: 80% ImageDecoder.nDecodeBitmap:-2 < ImageDecoder.decodeBitmapInternal:1712 ... ThemeKt.rememberArt:76 < StreamUiKt.SideNav:711 < StreamUiKt.NavScaffold:442 || 20% Paint.nGetRunAdvance:-2 < Paint.getRunAdvance:2923
+- **TRABON** 129 ms en entrar :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** Abrir movies: lista en pantalla a 10731 ms; peor trabón 347 ms (LISTO películas (130000 elementos, 1403 filas) a 10731 ms de abrir Movies)
+- **TRABON** 347 ms en abrir movies :: 10% MutableScatterMap.set:1 < Recomposer$effectJob$1$1.invoke:379 || 10% EmptyMap.isEmpty:0 < NodeCoordinator.setMeasureResult$ui_release:214 || 10% ResultKt.coerceIn:0 < Preconditions.constrain-4WqzIAM:14
+- **TRABON** 259 ms en abrir movies :: 91% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 8% LayoutNodeSubcompositionsState$Scope.isLookingAhead:1 < LazyListKt$rememberLazyListMeasurePolicy$1$1.invoke:2312
+- **TRABON** 140 ms en abrir movies :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **INFO** Lista LIVE: 22000 elementos y 452 categorías, lista en 5965 ms
+- **INFO** Lista SERIES: 28000 elementos y 602 categorías, lista en 10967 ms
+- **INFO** Lista MOVIES: 130000 elementos y 1402 categorías, lista en 19287 ms
+- **OK** Sin contenido con su identificación: RESCATE SERIES: llega contenido con okhttp/4.12.0 en 10.0.2.2:8880 (antes FacstPlayTV/1.0); las tres listas llegaron con contenido
+- **INFO** Servidor de prueba: listas para cualquier identificación otra vez (solo_ua=)
+- **INFO** Medición interna: lista series: categorías 30 ms, descarga 38 ms (0 KB), lectura e índices 0 ms, 0 elementos
+- **INFO** Medición interna: lista movies: categorías 70 ms, descarga 51 ms (0 KB), lectura e índices 0 ms, 0 elementos
+- **INFO** Medición interna: lista live: categorías 60 ms, descarga 50 ms (0 KB), lectura e índices 0 ms, 0 elementos
+- **INFO** Medición interna: lista live: categorías 163 ms, descarga 4580 ms (7600 KB), lectura e índices 775 ms, 22440 elementos
+- **INFO** Medición interna: lista series: categorías 111 ms, descarga 8741 ms (16789 KB), lectura e índices 1676 ms, 28700 elementos
+- **INFO** Medición interna: lista movies: categorías 175 ms, descarga 16017 ms (46698 KB), lectura e índices 2656 ms, 133940 elementos
+- **OK** Inicio con portada grande: PELÍCULA | 9.0 | Pingüino Sueño Espejo 129999 (1995) 4K | ▶  Ver ahora | ⓘ  Más información | +  Mi lista | En vivo ahora | 1 | ⚽ AR | Sombra Series 24H 0 FHD ⚽ | 2
+- **INFO** Portada al recorrer la fila: SERIE | 8.4 | Acción 27995 - 1984 - 2026 | 2020  ·  Drama  ·  3 temporadas | Una serie de prueba con varias temporadas y una sinopsis de varias líneas. | ▶  Ver episodios | ⓘ  Más información | +  Mi lista
+- **INFO** Foco durante ▲: FOCO ▲ de seriesnuevas a estrenos col 0 · FOCO estrenos col 0 · FOCO ▲ de estrenos a envivo col 0 · FOCO envivo col 0
+- **OK** ▲ por las filas del Inicio (fila 3 → 2 → 1 → portada): Pingüino Sueño Espejo 129999 (1995) 4K / Pingüino Sueño Espejo 129999 (1995) 4K / 9 [PELÍCULA] → 1 / ⚽ AR | Sombra Series 24H 0 FHD ⚽ [EN VIVO] → ▶  Ver canal [EN VIVO]
+- **OK** Moverse por las filas del Inicio: 4 trabones, peor 351 ms
+- **TRABON** 351 ms en filas del Inicio :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 127 ms en filas del Inicio :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Menú lateral abierto con Inicio, En vivo, Películas, Series, Guía
+- **OK** Desde el menú lateral, En vivo abrió en 1231 ms
+- **OK** Del menú a Películas en 1636 ms
+- **OK** Atrás desde una sección del menú vuelve al Inicio
+- **OK** Abrir live: lista en pantalla a 147 ms; peor trabón 0 ms (LISTO TV en vivo (22000 canales, 454 filas) a 147 ms de abrir Live)
+- **LENTO** live · cambiar categorías: 17 trabones, peor 251 ms, total 2687 ms
+- **TRABON** 251 ms en live · cambiar categorías :: 20% Lambda.<init>:1 < PainterNode$measure$1.<init>:1 || 20% ImmutableBool.getValue:1 < AndroidParagraphIntrinsics.<init>:23 || 20% SnapshotStateKt__ProduceStateKt$produceState$2$1.<init>:0 < AnchoredGroupPath.produceState:35 ... LiveScreenKt.GuideRow:206 < LiveScreenKt$LiveScreen$7$4$2$1$invoke$lambda$10$lambda$9$$inlined$itemsIndexed$default$3.invoke:362
+- **TRABON** 219 ms en live · cambiar categorías :: 20% Splitter.<init>:39 < NodeCoordinator$drawBlock$1$1.invoke:397 || 20% Pending$keyMap$2.<init>:1 < LayoutNodeLayoutDelegate.<init>:29 || 20% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** live · bajar rápido: 47 trabones, peor 388 ms, total 7441 ms
+- **TRABON** 388 ms en live · bajar rápido :: 84% Object.wait:-2 < Object.wait:442 || 7% PatternNative.openMatcherImpl:-2 < PatternNative.openMatcher:48 ... EpgMatchKt.epgBaseKey:20 < Repository.siblingIds:30 < Repository.epgNowNext:93 || 7% ListenerSet.sendEvent:1 < ExoPlayerImpl.maybeNotifySurfaceSizeChanged:27
+- **TRABON** 213 ms en live · bajar rápido :: 33% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% BufferedChannel.access$updateCellSend:1 < BufferedChannel.trySend-JP2dKIU:108 || 33% MutableVector.<init>:1 < LayoutNode.applyModifier:55 ... MainActivity.dispatchKeyEvent:59
+- **OK** Abrir movies: lista en pantalla a 106 ms; peor trabón 106 ms (LISTO películas (130000 elementos, 1403 filas) a 106 ms de abrir Movies)
+- **TRABON** 106 ms en abrir movies :: 33% NodeChain.has-H91voCI$ui_release:1 < NodeCoordinator.getParentData:7 || 33% Integer.valueOf:865 < ComposerImpl.start-BaiHCIY:155 || 33% NodeCoordinator.drawContainedDrawModifiers:1 < NodeCoordinator$drawBlock$1$1.invoke:548
+- **LENTO** movies · pasar de fila y recorrerla: 16 trabones, peor 203 ms, total 2086 ms
+- **TRABON** 203 ms en movies · pasar de fila y recorrerla :: 28% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 14% RenderNode.nCreate:-2 < RenderNode.<init>:227 || 14% StaticLayout.getLineTop:1213 < Layout.getLineRangeForDraw:682
+- **TRABON** 186 ms en movies · pasar de fila y recorrerla :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** movies · bajar rápido: 49 trabones, peor 293 ms, total 7049 ms
+- **TRABON** 293 ms en movies · bajar rápido :: 9% GraphicsLayerOwnerLayer.<init>:1 < NodeCoordinator.updateLayerBlock:147 ... MainActivity.dispatchKeyEvent:59 || 9% MeasureAndLayoutDelegate.getMeasureAffectsParent:1 < MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal:22 ... MainActivity.dispatchKeyEvent:59 || 9% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 258 ms en movies · bajar rápido :: 28% SuspendLambda.<init>:1 < RealImageLoader$executeMain$result$1.<init>:12 || 14% GraphicsLayerV29.getTranslationX:1 < GraphicsLayerOwnerLayer.getMatrix-sQKQjiQ:58 ... MainActivity.dispatchKeyEvent:59 || 14% MutableScatterSet.<init>:1 < MutableScatterSet.<init>:7
+- **OK** Abrir series: lista en pantalla a 95 ms; peor trabón 0 ms (LISTO series (28000 elementos, 603 filas) a 95 ms de abrir SeriesList)
+- **LENTO** series · pasar de fila y recorrerla: 19 trabones, peor 327 ms, total 2918 ms
+- **TRABON** 327 ms en series · pasar de fila y recorrerla :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 274 ms en series · pasar de fila y recorrerla :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** series · bajar rápido: 61 trabones, peor 252 ms, total 8654 ms
+- **TRABON** 252 ms en series · bajar rápido :: 80% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 20% MessageQueue.nativePollOnce:-2 < MessageQueue.next:335
+- **TRABON** 224 ms en series · bajar rápido :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Abrir live: lista en pantalla a 126 ms; peor trabón 161 ms (LISTO TV en vivo (48 canales, 454 filas) a 126 ms de abrir Live)
+- **TRABON** 161 ms en abrir live :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** live · cambiar categorías: 14 trabones, peor 247 ms, total 1923 ms
+- **TRABON** 247 ms en live · cambiar categorías :: 45% Object.wait:-2 < Object.wait:442 || 45% MessageQueue.nativePollOnce:-2 < MessageQueue.next:335 || 9% HardwareRenderer.nNotifyFramePending:-2 < HardwareRenderer.notifyFramePending:558
+- **TRABON** 170 ms en live · cambiar categorías :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** live · bajar rápido: 53 trabones, peor 248 ms, total 7632 ms
+- **TRABON** 248 ms en live · bajar rápido :: 60% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 20% Paint.nInit:-2 < Paint.<init>:558 ... MainActivity.dispatchKeyEvent:59 || 20% NodeCoordinator.drawContainedDrawModifiers:1 < NodeCoordinator$drawBlock$1$1.invoke:548
+- **TRABON** 240 ms en live · bajar rápido :: 66% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 33% Cleaner.add:0 < Cleaner.create:133 ... MainActivity.dispatchKeyEvent:59
+- **OK** Abrir movies: lista en pantalla a 80 ms; peor trabón 0 ms (LISTO películas (130000 elementos, 1403 filas) a 80 ms de abrir Movies)
+- **OK** movies · pasar de fila y recorrerla: 5 trabones, peor 154 ms, total 674 ms
+- **TRABON** 154 ms en movies · pasar de fila y recorrerla :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 145 ms en movies · pasar de fila y recorrerla :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** movies · bajar rápido: 16 trabones, peor 137 ms, total 1971 ms
+- **TRABON** 137 ms en movies · bajar rápido :: 50% MeasureScope.layout$1:1 < ConstraintsSizeResolver.measure-3p2s80s:31 || 50% SnapshotIdSet.get:1 < SnapshotKt.readable:12
+- **TRABON** 135 ms en movies · bajar rápido :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Abrir series: lista en pantalla a 78 ms; peor trabón 174 ms (LISTO series (28000 elementos, 603 filas) a 78 ms de abrir SeriesList)
+- **TRABON** 174 ms en abrir series :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** series · pasar de fila y recorrerla: 3 trabones, peor 147 ms, total 405 ms
+- **TRABON** 147 ms en series · pasar de fila y recorrerla :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 142 ms en series · pasar de fila y recorrerla :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **LENTO** series · bajar rápido: 17 trabones, peor 152 ms, total 2133 ms
+- **TRABON** 152 ms en series · bajar rápido :: 25% RealNetworkObserver.setCanvas:1 < GraphicsLayerOwnerLayer.drawLayer:49 || 25% InputMethodManager$ImeInputEventSender.onInputEventFinished:3156 < InputEventSender.dispatchInputEventFinished:143 || 25% FocusRestorerKt.refreshFocusEventNodes:27 < OnBackPressedDispatcher$addCallback$1.invoke:1164
+- **TRABON** 146 ms en series · bajar rápido :: 25% ComposerImpl$CompositionContextImpl.getCollectingCallByInformation$runtime_release:1 < CompositionImpl.<init>:40 || 25% DispatchedTask.<init>:1 < DispatchedContinuation.<init>:2 || 25% StringBuilder.append:137 < StreamUiKt$MediaRows$2$1$2$1$1$1$1$1$1.invoke:41 ... StreamUiKt$MediaRows$2$1$2$1$1$1$1$1$1.invoke:41 < MainActivity.dispatchKeyEvent:59
+- **OK** Abrir live: lista en pantalla a 129 ms; peor trabón 106 ms (LISTO TV en vivo (49 canales, 454 filas) a 129 ms de abrir Live)
+- **TRABON** 106 ms en abrir live :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Abrir movies: lista en pantalla a 94 ms; peor trabón 0 ms (LISTO películas (130000 elementos, 1403 filas) a 94 ms de abrir Movies)
+- **OK** Abrir series: lista en pantalla a 79 ms; peor trabón 108 ms (LISTO series (28000 elementos, 603 filas) a 79 ms de abrir SeriesList)
+- **TRABON** 108 ms en abrir series :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Abrir movies: lista en pantalla a 62 ms; peor trabón 0 ms (LISTO películas (130000 elementos, 1403 filas) a 62 ms de abrir Movies)
+- **OK** «Ver todo» abrió la lista completa en 193 ms; en pantalla: Recién agregadas | 30 títulos | ⇅  Orden: Predeterminado | Pingüino Sueño Espejo 129999 (1995) 4K | 9 | Viaje 129998 (2007) FHD | 5 | Acción Acción Viaje Acción 129997 (2020) [CAM]
+- **INFO** Después de cambiar el orden: Recién agregadas | 30 títulos | ⇅  Orden: Z – A | V | Viaje Último Misión 129979 (1980) | 8
+- **OK** Atrás de «Ver todo» vuelve a las filas de Películas
+- **OK** Abrir movies: lista en pantalla a 74 ms; peor trabón 0 ms (LISTO películas (130000 elementos, 1403 filas) a 74 ms de abrir Movies)
+- **OK** Ficha de película abrió en 299 ms
+- **TRABON** 151 ms en ficha de película :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Al pulsar OK en la ficha: {6630068 u0 com.facstplay.tv/com.example.mitvplayer.PlayerActivity t9}
+- **OK** Abrir series: lista en pantalla a 62 ms; peor trabón 0 ms (LISTO series (28000 elementos, 603 filas) a 62 ms de abrir SeriesList)
+- **OK** Ficha de serie abrió en 313 ms
+- **TRABON** 149 ms en ficha de serie :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 121 ms en ficha de serie :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Abrir live: lista en pantalla a 134 ms; peor trabón 121 ms (LISTO TV en vivo (49 canales, 454 filas) a 134 ms de abrir Live)
+- **TRABON** 121 ms en abrir live :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **INFO** En vivo con vista previa: EN VIVO | TV EN VIVO | 05:22 AM    diciembre 6, 2026 | 13972  PE | Sueño Cine 3492 SD | Magacín 3 | 05:00 | 05:30 | Descripción de Magacín 3 | Después  05:30   Noticiero 4 | ▶  Pantalla completa | ☆  Favorito | ▦  Guía
+- **OK** Teclear 23 en En vivo lleva al canal 23: EN VIVO | TV EN VIVO | 05:22 AM    diciembre 6, 2026 | 23  LAT | Isla Música 5 | Magacín 3 | 05:00
+- **OK** ▲ en la lista de canales sube de canal en canal: enfocado «20 / CO | Último Series 24H 4 HEVC / ● En la vista previa / Serie estelar 3 / 05:30  Magacín 4»; EN VIVO | TV EN VIVO | 05:22 AM    diciembre 6, 2026 | 20  CO | Último Series 24H 4 HEVC | Serie estelar 3
+- **OK** OK en un canal lo abre en pantalla completa: {7f7ae04 u0 com.facstplay.tv/com.example.mitvplayer.PlayerActivity t9}
+- **OK** Abrir live: lista en pantalla a 157 ms; peor trabón 160 ms (LISTO TV en vivo (49 canales, 454 filas) a 157 ms de abrir Live)
+- **TRABON** 160 ms en abrir live :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **INFO** En pausa: ⏸  En pausa · guardando 0:30 · OK para seguir
+- **INFO** Al seguir: ⏪  Atrasado 0:20 · ◀ ▶ 10 s · Atrás: en vivo
+- **OK** Atrás con la pausa puesta vuelve al vivo (sin salir del reproductor)
+- **INFO** Después de teclear 23: 
+- **INFO** Opciones: Opciones | ⏸  Pausar (se sigue guardando el canal) | Canal anterior | Sincronizar audio (voz e imagen) | Tamaño de la imagen
+- **OK** Pausa, regresar, volver al vivo, número de canal y opciones sin cierres
+- **OK** Buscar «fuego»: peor trabón 0 ms; en pantalla: Atrás | Facst Play TV | Búsqueda maestra | fuego | Todo | En vivo | Películas | Series
+- **OK** Con la sesión guardada, el inicio se dibujó a 3237 ms de abrir la app
+- **TRABON** 1366 ms en abrir la app :: 78% HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:475 || 1% StringBlock.nativeGetString:-2 < StringBlock.get:110 || 1% Thread.nativeCreate:-2 < Thread.start:887 ... AppViewModel$1.invokeSuspend:48 < AppViewModel.<init>:493 < MainActivity.qaOpen:3
+- **TRABON** 870 ms en abrir la app :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **OK** Abrir movies: lista en pantalla a 183 ms; peor trabón 178 ms (LISTO películas (130000 elementos, 1404 filas) a 183 ms de abrir Movies)
+- **TRABON** 178 ms en abrir movies :: 14% Outline.setRoundRect:192 < GraphicsLayer.configureOutlineAndClip:254 || 14% NodeCoordinator.getLayoutDirection:1 < TextStringSimpleNode.measure-3p2s80s:7 || 14% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 160 ms en abrir movies :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 112 ms en abrir movies :: 100% BufferedChannel.findSegmentReceive:3 < BufferedChannel$BufferedChannelIterator.hasNext:78
+- **OK** Abrir live: lista en pantalla a 110 ms; peor trabón 208 ms (LISTO TV en vivo (22000 canales, 454 filas) a 110 ms de abrir Live)
+- **TRABON** 208 ms en abrir live :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 129 ms en abrir live :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 114 ms en abrir live :: 33% MeasureScope.layout$1:1 < TextStringSimpleNode.measure-3p2s80s:428 || 33% RenderNode.nCreate:-2 < RenderNode.<init>:227 || 33% BaseCanvas.nDrawPath:-2 < BaseCanvas.drawPath:327
+- **INFO** Memoria: Java 69 MB, total 173 MB
+- **INFO** Cuadros lentos según Android: 37 (100.00%) — en el emulador sin GPU real esto es normal
+- **OK** Demo vencida (Expired) al abrir: aviso sí; campos vacíos; intentos con la cuenta vencida: 1; en pantalla: Facst Play TV | Toda tu TV, más rápida y en un solo lugar. | TV en vivo con guía de programación | Películas y series con subtítulos | Sigue viendo justo donde te quedaste | Control parental con PIN | Entrar | Escribe el usuario y la contraseña que te dio tu p
+- **OK** Al volver a abrir la app ya no prueba la demo vencida (intentos: 0)
+- **OK** Cuenta vencida (403) al abrir: aviso sí; campos vacíos; intentos con la cuenta vencida: 1; en pantalla: Facst Play TV | Toda tu TV, más rápida y en un solo lugar. | TV en vivo con guía de programación | Películas y series con subtítulos | Sigue viendo justo donde te quedaste | Control parental con PIN | Entrar | Escribe el usuario y la contraseña que te dio tu p
+- **OK** Con el usuario nuevo entra a la primera
+- **OK** Abrir live: lista en pantalla a 199 ms; peor trabón 205 ms (LISTO TV en vivo (22000 canales, 454 filas) a 199 ms de abrir Live)
+- **TRABON** 205 ms en abrir live :: 100% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **TRABON** 186 ms en abrir live :: 66% MessageQueue.nativePollOnce:-2 < MessageQueue.next:335 || 16% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 16% ComposerImpl.updatedNodeCount:1 < ComposerImpl.end:2565
+- **TRABON** 185 ms en abrir live :: 57% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434 || 14% PainterNode$measure$1.invoke:1 < LookaheadCapablePlaceable$layout$1.placeChildren:7 || 14% IntStack.pop:1 < ComposerImpl.end:2615 ... LiveScreenKt$GuideRow$1.invoke:1006 < LiveScreenKt.GuideRow:481 < LiveScreenKt$LiveScreen$7$4$2$1$invoke$lambda$10$lambda$9$$inlined$itemsIndexed$default$3.invoke:362
+- **INFO** Vencida viendo: en pantalla: El servidor no aceptó este usuario.
+Si era una demostración, ya terminó: escribe el usuario y la contraseña nuevos que te enviaron (mayúsculas y minúsculas cuentan).
+
+Pulsa OK o Atrás para escribir el usuario nuevo.; pedidos de video después de vencerse: 4
+- **OK** Vencida viendo: OK lleva a la entrada con el aviso
+- **OK** Vencida viendo: no se queda reintentando (4 pedidos al servidor)
+- **OK** Sin contenido: RESCATE LIVE: sin contenido después de 5 intentos; aviso en el inicio: sí; en pantalla: Facst Play TV | ▶  Ver ahora | El servidor no mandó canales, películas ni series para tu cuenta.
+Pulsa Reintentar: la app lo vuelve a pedir y prueba otras formas de conectarse. | Reintentar
+- **OK** Reintentar después de que vuelve el contenido: {'LIVE': 22000, 'SERIES': 28000, 'MOVIES': 130000}
+- **INFO** Trabones del hilo principal en toda la prueba: 503 (de ellos 233 por código de la app), total 96469 ms
+- **TRABON** 717 ms en la prueba :: 50% BinderProxy.transactNative:-2 < BinderProxy.transact:540 || 11% HardwareRenderer.preload:-2 < ActivityThread.handleLaunchActivity:3594 || 5% Object.wait:-2 < Object.wait:442 ... AppViewModel.<init>:31 < MainActivity.qaOpen:3 < MainActivity.onCreate:12
+- **TRABON** 438 ms en la prueba :: 22% String.getChars:780 < AbstractStringBuilder.append:449 ... PlayerActivity.commitNumber:240 < PlayerActivity$$ExternalSyntheticLambda6.run:10 || 22% StringBuilder.append:137 < RequestService.liveUrl:20 ... PlayerActivity.commitNumber:240 < PlayerActivity$$ExternalSyntheticLambda6.run:10 || 11% LazyListInterval.<init>:1 < LazyListIntervalContent.items:3 ... LiveScreenKt$$ExternalSyntheticLambda10.invoke:60
+- **TRABON** 388 ms en la prueba :: 84% Object.wait:-2 < Object.wait:442 || 7% PatternNative.openMatcherImpl:-2 < PatternNative.openMatcher:48 ... EpgMatchKt.epgBaseKey:20 < Repository.siblingIds:30 < Repository.epgNowNext:93 || 7% ListenerSet.sendEvent:1 < ExoPlayerImpl.maybeNotifySurfaceSizeChanged:27
+- **TRABON** 384 ms en la prueba :: 7% Canvas.getClipBounds:1321 < AndroidParagraph.paint:28 || 7% PainterNode$measure$1.invoke:1 < LookaheadCapablePlaceable$layout$1.placeChildren:7 || 7% ScatterSetWrapper.<init>:1 < SnapshotKt.advanceGlobalSnapshot:65
+- **TRABON** 350 ms en la prueba :: 53% Object.wait:-2 < Object.wait:442 || 30% Object.wait:-2 < Object.wait:442 ... PlayerActivity.onStop:66 || 7% SurfaceControl.nativeApplyTransaction:-2 < SurfaceControl.access$500:82
+- **TRABON** 347 ms en la prueba :: 10% MutableScatterMap.set:1 < Recomposer$effectJob$1$1.invoke:379 || 10% EmptyMap.isEmpty:0 < NodeCoordinator.setMeasureResult$ui_release:214 || 10% ResultKt.coerceIn:0 < Preconditions.constrain-4WqzIAM:14
+- **TRABON** 324 ms en la prueba :: 23% Object.wait:-2 < Object.wait:442 || 23% Object.wait:-2 < Object.wait:442 ... LiveScreenKt$LiveScreen$lambda$17$lambda$16$$inlined$onDispose$1.dispose:108 || 7% SnapshotIdSet.set:1 < SnapshotKt.takeNewGlobalSnapshot:51
+- **TRABON** 293 ms en la prueba :: 9% GraphicsLayerOwnerLayer.<init>:1 < NodeCoordinator.updateLayerBlock:147 ... MainActivity.dispatchKeyEvent:59 || 9% MeasureAndLayoutDelegate.getMeasureAffectsParent:1 < MeasureAndLayoutDelegate.forceMeasureTheSubtreeInternal:22 ... MainActivity.dispatchKeyEvent:59 || 9% HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:434
+- **RESUMEN** 0 fallos, 0 cierres, 0 ANR
